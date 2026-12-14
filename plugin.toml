@@ -1,0 +1,31 @@
+id = "zhoulindong.proto-usages"
+name = "Proto Usages"
+version = "0.2.1"
+description = "Navigate between source Protocol Buffers and generated-code consumers. Supports Go, Java and C#."
+authors = ["zhoulindong"]
+license = "Apache-2.0"
+categories = ["languages", "tools"]
+engines.openidea = "^1.21"
+wasm = "dist/plugin.wasm"
+activation = ["on-language:proto", "on-event:file-opened", "on-event:editor-focused"]
+
+[capabilities]
+required = ["project.read", "editor.read", "code.semantics", "events"]
+
+[[contributes.providers]]
+kinds = ["definition"]
+languages = ["proto"]
+
+[[contributes.commands]]
+id = "find-proto-usages"
+title = "Find Generated Code Usages"
+category = "Protocol Buffers"
+when = "editorLangId == proto"
+
+[[contributes.menus]]
+menu = "editor.context"
+command = "find-proto-usages"
+when = "editorLangId == proto"
+
+[[contributes.documentIndexers]]
+extensions = ["proto", "go", "java", "cs"]
